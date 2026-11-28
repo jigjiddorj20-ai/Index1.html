@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Үүдний & Шалны Дэвсгэр - Үнэ Бодох ба Захиалга</title>
+<style>
+  * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; }
+  body {
+    margin: 0;
+    background: #121214;
+    color: #ffffff;
+    display: flex;
+    justify-content: center;
+    padding: 16px;
+  }
+  .app {
+    width: 100%;
+    max-width: 460px;
+  }
+  .header {
+    text-align: center;
+    padding: 12px 0 18px;
+  }
+  .header h1 {
+    color: #f5b82e;
+    font-size: 24px;
+    margin: 0 0 6px;
+  }
+  .header p {
+    color: #b0b0b5;
+    font-size: 13px;
+    margin: 0;
+  }
+  .section {
+    background: #1e1e22;
+    border-radius: 14px;
+    padding: 16px;
+    margin-bottom: 16px;
+    border: 1px solid #2c2c32;
+  }
+  .section-title {
+    font-size: 16px;
+    font-weight: bold;
+    color: #f5b82e;
+    margin: 0 0 12px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  /* Зураг ба бичлэг хэсэг */
+  .media-box {
+    width: 100%;
+    border-radius: 10px;
+    overflow: hidden;
+    background: #2a2a30;
+    margin-bottom: 10px;
+  }
+  .media-box img, .media-box video {
+    width: 100%;
+    display: block;
+    max-height: 260px;
+    object-fit: cover;
+  }
+  .thumbs {
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    padding-bottom: 4px;
+  }
+  .thumb {
+    width: 68px;
+    height: 68px;
+    border-radius: 8px;
+    object-fit: cover;
+    cursor: pointer;
+    border: 2px solid transparent;
+    opacity: 0.75;
+    flex-shrink: 0;
+  }
+  .thumb.active {
+    border-color: #f5b82e;
+    opacity: 1;
+  }
+  .features {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 10px;
+  }
+  .badge {
+    background: #2c2c34;
+    color: #e5e5ea;
+    font-size: 12px;
+    padding: 5px 10px;
+    border-radius: 20px;
+  }
+  /* Формын талбарууд */
+  label {
+    display: block;
+    color: #cccccc;
+    font-size: 13px;
+    margin-bottom: 5px;
+  }
+  input, select, textarea {
+    width: 100%;
+    padding: 12px 14px;
+    font-size: 16px;
+    color: #fff;
+    background: #2c2c32;
+    border: 1px solid #3c3c44;
+    border-radius: 10px;
+    margin-bottom: 12px;
+    outline: none;
+  }
+  input:focus, select:focus, textarea:focus {
+    border-color: #f5b82e;
+  }
+  .row-2 {
+    display: flex;
+    gap: 10px;
+  }
+  .row-2 > div {
+    flex: 1;
+  }
+  .btns {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+  button {
+    border: none;
+    border-radius: 10px;
+    font-size: 15px;
+    font-weight: bold;
+    color: #fff;
+    cursor: pointer;
+    padding: 14px;
+    transition: opacity 0.2s;
+  }
+  button:active { opacity: 0.85; }
+  .btn-calc { flex: 2; background: #2e8b3c; }
+  .btn-clear { flex: 1; background: #48484a; }
+  /* Үр дүнгийн карт */
+  .result-card {
+    background: #26262c;
+    border-radius: 10px;
+    padding: 14px;
+    border-left: 4px solid #f5b82e;
+  }
+  .real-size {
+    font-size: 15px;
+    color: #e5e5e7;
+    margin-bottom: 6px;
+  }
+  .total {
+    font-size: 22px;
+    font-weight: bold;
+    color: #f5b82e;
+  }
+  .hint {
+    font-size: 12px;
+    color: #9e9ea6;
+    margin-top: 6px;
+  }
+  /* Захиалгын товчнууд */
+  .btn-order-msg {
+    width: 100%;
+    background: #1d74f5;
+    margin-bottom: 10px;
+  }
+  .btn-copy {
+    width: 100%;
+    background: #3a3a42;
+  }
+  .call-box {
+    text-align: center;
+    margin-top: 12px;
+    font-size: 13px;
+    color: #b0b0b5;
+  }
+  .call-box a {
+    color: #f5b82e;
+    text-decoration: none;
+    font-weight: bold;
+  }
+</style>
+</head>
+<body>
+<div class="app">
+
+  <div class="header">
+    <h1>УГСАРДАГ ҮҮДНИЙ ДЭВСГЭР</h1>
+    <p>Хүссэн хэмжээгээр угсарна • Халтирахгүй • Цэвэрлэхэд хялбар</p>
+  </div>
+
+  <!-- 1. БАРААНЫ БОДИТ ЗУРАГ БА БИЧЛЭГ -->
+  <div class="section">
+    <div class="section-title">📸 Бодит зураг ба бичлэг</div>
+    
+    <div class="media-box" id="mainMedia">
+      <!-- Эхний үндсэн зураг (өөрийн зургийн нэрээр солино уу) -->
+      <img src="photo1.jpg" alt="Дэвсгэрийн зураг">
+    </div>
+
+    <!-- Жижиг сонгох зургууд болон бичлэг -->
+    <div class="thumbs">
+      <img class="thumb active" src="photo1.jpg" onclick="showPhoto('photo1.jpg', this)" alt="Зураг 1">
+      <img class="thumb" src="photo2.jpg" onclick="showPhoto('photo2.jpg', this)" alt="Зураг 2">
+      <img class="thumb" src="photo3.jpg" onclick="showPhoto('photo3.jpg', this)" alt="Зураг 3">
+      <!-- Бичлэг үзэх товч (video.mp4 файлаа нэмбэл ажиллана) -->
+      <img class="thumb" src="photo1.jpg" onclick="showVideo('video.mp4', this)" alt="Бичлэг" title="Бичлэг үзэх">
+    </div>
+
+    <div class="features">
+      <span class="badge">✅ Ирмэг, булан багтсан</span>
+      <span class="badge">✅ Ус чийг, шороо шүүнэ</span>
+      <span class="badge">✅ 1 м² баримжаа: ~150,000–175,000₮</span>
+    </div>
+  </div>
+
+  <!-- 2. ҮНЭ ТООЦООЛУУР -->
+  <div class="section">
+    <div class="section-title">🧮 Хэмжээгээр үнэ бодох</div>
+    
+    <div class="row-2">
+      <div>
+        <label for="len">Урт (см):</label>
+        <input id="len" type="number" inputmode="decimal" placeholder="Жишээ: 200">
+      </div>
+      <div>
+        <label for="wid">Өргөн (см):</label>
+        <input id="wid" type="number" inputmode="decimal" placeholder="Жишээ: 120">
+      </div>
+    </div>
+
+    <div class="btns">
+      <button class="btn-calc" onclick="calculate()">ҮНЭ БОДОХ</button>
+      <button class="btn-clear" onclick="clearForm()">ЦЭВЭРЛЭХ</button>
+    </div>
+
+    <div class="result-card">
+      <div class="real-size" id="realSize">Бодит хэмжээ: —</div>
+      <div class="total" id="totalCost">НИЙТ ДҮН: 0 ₮</div>
+      <div class="hint">* Захын ирмэг болон 4 булан бүгд багтсан эцсийн үнэ.</div>
+    </div>
+  </div>
+
+  <!-- 3. ЗАХИАЛГА ӨГӨХ ХЭСЭГ -->
+  <div class="section">
+    <div class="section-title">🛒 Захиалга өгөх</div>
+
+    <label for="color">Өнгөний сонголт:</label>
+    <select id="color">
+      <option value="Хар саарал">Хар саарал</option>
+      <option value="Цайвар саарал">Цайвар саарал</option>
+      <option value="Бор">Бор</option>
+      <option value="Хар">Хар</option>
+      <option value="Холимог (чатаар тохирно)">Холимог (чатаар тохирно)</option>
+    </select>
+
+    <label for="phone">Утасны дугаар:</label>
+    <input id="phone" type="tel" placeholder="Жишээ: 9911XXXX">
+
+    <label for="address">Хүргэлтийн хаяг / Нэмэлт тайлбар:</label>
+    <textarea id="address" rows="2" placeholder="Дүүрэг, хороо, байр эсвэл асуух зүйл..."></textarea>
+
+    <button class="btn-order-msg" onclick="sendToMessenger()">💬 ЗАХИАЛГА ХУУЛААД MESSENGER РҮҮ ОРОХ</button>
+    <button class="btn-copy" id="copyBtn" onclick="copyOrder()">📋 ЗАХИАЛГЫН МЭДЭЭЛЭЛ ХУУЛАХ</button>
+
+    <div class="call-box">
+      Шууд залгах бол: <a href="tel:99110000">📞 9911-0000</a>
+    </div>
+  </div>
+
+</div>
+
+<script>
+// 1. НУУЦЛАГДСАН ҮНИЙН ТОХИРГОО
+const PRICE_TILE = 3000;
+const PRICE_EDGE = 3000;
+const PRICE_CORNER = 1500;
+
+// Өөрийн Facebook Page-ийн username-ийг энд бичнэ (жишээ нь: https://m.me/homera.mn)
+const MESSENGER_LINK = "https://m.me/YOUR_PAGE_USERNAME";
+
+let currentRealSize = "";
+let currentTotal = 0;
+
+// 2. ЗУРАГ БА БИЧЛЭГ СОЛИХ
+function showPhoto(src, el) {
+  document.getElementById("mainMedia").innerHTML = `<img src="${src}" alt="Дэвсгэрийн зураг">`;
+  setActiveThumb(el);
+}
+
+function showVideo(src, el) {
+  document.getElementById("mainMedia").innerHTML = `
+    <video controls autoplay playsinline>
+      <source src="${src}" type="video/mp4">
+      Таны хөтөч бичлэг тоглуулах боломжгүй байна.
+    </video>`;
+  setActiveThumb(el);
+}
+
+function setActiveThumb(el) {
+  document.querySelectorAll(".thumb").forEach(t => t.classList.remove("active"));
+  if (el) el.classList.add("active");
+}
+
+// 3. ҮНЭ ТООЦООЛОХ
+function calculate() {
+  const length = parseFloat(document.getElementById("len").value);
+  const width = parseFloat(document.getElementById("wid").value);
+
+  if (!length || !width || length <= 0 || width <= 0) {
+    alert("Урт болон өргөнийг 0-ээс их тоогоор оруулна уу!");
+    return;
+  }
+
+  const cols = Math.max(1, Math.ceil((length - 15) / 15));
+  const rows = Math.max(1, Math.ceil((width - 15) / 15));
+
+  const tiles = cols * rows;
+  const edges = (cols + rows) * 2;
+  const corners = 4;
+
+  const realLen = cols * 15 + 15;
+  const realWid = rows * 15 + 15;
+
+  currentRealSize = `${realLen} × ${realWid} см`;
+  currentTotal = (tiles * PRICE_TILE) + (edges * PRICE_EDGE) + (corners * PRICE_CORNER);
+
+  document.getElementById("realSize").textContent = `Бодит хэмжээ: ${currentRealSize}`;
+  document.getElementById("totalCost").textContent = `НИЙТ ДҮН: ${currentTotal.toLocaleString()} ₮`;
+}
+
+function clearForm() {
+  document.getElementById("len").value = "";
+  document.getElementById("wid").value = "";
+  document.getElementById("realSize").textContent = "Бодит хэмжээ: —";
+  document.getElementById("totalCost").textContent = "НИЙТ ДҮН: 0 ₮";
+  currentRealSize = "";
+  currentTotal = 0;
+}
+
+// 4. ЗАХИАЛГЫН ТЕКСТ БЭЛДЭХ БА ХУУЛАХ
+function buildOrderText() {
+  if (!currentRealSize || currentTotal <= 0) {
+    alert("Эхлээд дээрх хэсэгт урт, өргөнөө оруулаад 'ҮНЭ БОДОХ' дарна уу!");
+    return null;
+  }
+  const color = document.getElementById("color").value;
+  const phone = document.getElementById("phone").value.trim() || "Оруулаагүй";
+  const address = document.getElementById("address").value.trim() || "Оруулаагүй";
+
+  return `ЗАХИАЛГЫН МЭДЭЭЛЭЛ:
+• Бодит хэмжээ: ${currentRealSize}
+• Нийт дүн: ${currentTotal.toLocaleString()} ₮
+• Өнгө: ${color}
+• Утас: ${phone}
+• Хаяг: ${address}`;
+}
+
+function copyOrder() {
+  const text = buildOrderText();
+  if (!text) return;
+
+  navigator.clipboard.writeText(text).then(() => {
+    const btn = document.getElementById("copyBtn");
+    btn.textContent = "✓ ЗАХИАЛГА ХУУЛАГДЛАА! ЧАТ РУУ PASTE ХИЙНЭ ҮҮ";
+    btn.style.background = "#28a745";
+    setTimeout(() => {
+      btn.textContent = "📋 ЗАХИАЛГЫН МЭДЭЭЛЭЛ ХУУЛАХ";
+      btn.style.background = "#3a3a42";
+    }, 2500);
+  });
+}
+
+function sendToMessenger() {
+  const text = buildOrderText();
+  if (!text) return;
+
+  navigator.clipboard.writeText(text).then(() => {
+    alert("Захиалгын мэдээлэл хуулагдлаа! Одоо нээгдэх Messenger чат дээр 'Paste' хийгээд илгээнэ үү.");
+    window.open(MESSENGER_LINK, "_blank");
+  }).catch(() => {
+    window.open(MESSENGER_LINK, "_blank");
+  });
+}
+</script>
+</body>
+</html>
